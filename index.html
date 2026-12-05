@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Labirin Aljabar</title>
+<link rel="stylesheet" href="index.css">
+</head>
+<body>
+<main>
+<section id="menu">
+  <h1><span class="x">x</span>Labirin Aljabar</h1>
+  <p class="sub">Jelajahi labirin. Setiap gerbang berisi satu soal aljabar. Jawab benar untuk membukanya, lalu temukan jalan keluar.</p>
+  <div class="card">
+    <h2>Pilih jenjang</h2>
+    <div class="row" id="jRow">
+      <button class="opt" data-j="SMP" aria-pressed="true">SMP<small>Kelas 7–9</small></button>
+      <button class="opt" data-j="SMA" aria-pressed="false">SMA<small>Kelas 10–12</small></button>
+    </div>
+    <h2>Pilih tingkat kesulitan</h2>
+    <div class="row" id="lRow">
+      <button class="opt" data-l="mudah" aria-pressed="true">Mudah<small>8 soal</small></button>
+      <button class="opt" data-l="sedang" aria-pressed="false">Sedang<small>8 soal</small></button>
+      <button class="opt" data-l="sulit" aria-pressed="false">Sulit<small>8 soal</small></button>
+    </div>
+    <button class="go" id="start">Mulai bermain</button>
+  </div>
+</section>
+
+<section id="game" hidden>
+  <div class="hud"><span class="pill" id="hLvl"></span><span class="pill" id="hGate"></span><span class="pill" id="hLife"></span></div>
+  <canvas id="cv" width="600" height="600" aria-label="Labirin"></canvas>
+  <div class="pad" aria-label="Kontrol arah">
+    <button class="u" data-d="0,-1" aria-label="Atas">▲</button>
+    <button class="l" data-d="-1,0" aria-label="Kiri">◀</button>
+    <button class="d" data-d="0,1" aria-label="Bawah">▼</button>
+    <button class="r" data-d="1,0" aria-label="Kanan">▶</button>
+  </div>
+  <button class="back" id="toMenu">Kembali ke menu</button>
+</section>
+</main>
+
+<button class="snd" id="snd" aria-label="Nyalakan atau matikan musik">🔊</button>
+
+<div class="ov" id="qOv"><div class="card">
+  <p class="qn" id="qn"></p><p class="qt" id="qt"></p><div class="ans" id="ans"></div><p class="fb" id="fb"></p>
+</div></div>
+
+<div class="ov" id="eOv"><div class="card end">
+  <h2 id="eT"></h2><div class="stars" id="eS"></div><p id="eP"></p>
+  <button class="go" id="again">Main lagi</button>
+  <button class="back" id="eMenu">Kembali ke menu</button>
+</div></div>
+
+<script src="index.js"></script>
+</body>
+</html>
